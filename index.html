@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>PhD Dashboard</title>
+<meta name="description" content="PhD Dashboard — your doctorate, front and centre. Today's missions, the flight path to submission, manuscripts, and focus fuel.">
+<meta name="theme-color" content="#7C3AED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PhD Dashboard">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --ink:#241436;
+  --muted:#6E5F86;
+  --card:rgba(255,255,255,.94);
+  --glass:rgba(255,255,255,.72);
+  --accent:#7C3AED;
+  --accent2:#EC4899;
+  --hi:#F02D5E;
+  --md:#F97316;
+  --lo:#0EA371;
+  --gold:#FFC933;
+  --radius:22px;
+  --shadow:0 10px 30px rgba(36,20,54,.20);
+  --nav-h:64px;
+  --grad:linear-gradient(135deg,#7C3AED,#EC4899);
+  --gradrun:linear-gradient(90deg,#7C3AED,#EC4899,#F97316);
+  --gradfab:linear-gradient(135deg,#F97316,#EC4899,#7C3AED);
+  --hero:#fff;--herosh:0 2px 14px rgba(36,20,54,.35);
+  --node-bg:#fff;--nodemuted:#C9BBE2;--tickline:#D9CCEF;
+  --pathline:#ffffff88;--addmilebg:rgba(255,255,255,.16);
+  --curline:#fff;--curring:rgba(255,255,255,.35);
+  --navbg:rgba(255,255,255,.88);
+  --cardline:#F3EEFA;--inputline:#E9E1F6;--inputbg:#fff;--chipbg:#F2EDFA;--track:#EFE9F7;--toastbg:#241436;--chipon:#241436;--chipontext:#fff;--fabshadow:rgba(236,72,153,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{
+  font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  min-height:100dvh;
+  background:linear-gradient(160deg,#6D28D9 0%,#A855F7 22%,#EC4899 48%,#F97316 78%,#FBBF24 100%);
+  background-attachment:fixed;
+  background-size:160% 160%;
+  animation:skydrift 24s ease-in-out infinite alternate;
+  overscroll-behavior-y:none;
+}
+@keyframes skydrift{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+/* ---------- themes ---------- */
+body[data-theme="midnight"]{
+  --ink:#ECEAFF;--muted:#A5A8D6;--card:rgba(26,30,62,.94);--glass:rgba(26,30,62,.8);
+  --accent:#22D3EE;--accent2:#A78BFA;--hero:#F3F2FF;--herosh:0 2px 14px rgba(0,0,0,.55);
+  --grad:linear-gradient(135deg,#0EA5E9,#7C3AED);
+  --gradrun:linear-gradient(90deg,#22D3EE,#818CF8,#A78BFA);
+  --gradfab:linear-gradient(135deg,#22D3EE,#7C3AED);
+  --node-bg:#232A57;--nodemuted:#5A5F94;--tickline:#3D437A;
+  --pathline:rgba(167,139,250,.45);--addmilebg:rgba(167,139,250,.12);
+  --curline:#22D3EE;--curring:rgba(34,211,238,.25);
+  --navbg:rgba(12,15,38,.92);
+  --cardline:rgba(255,255,255,.1);--inputline:#3D437A;--inputbg:#141838;--chipbg:#252B54;--track:#252B54;
+  --shadow:0 10px 30px rgba(0,0,0,.45);--toastbg:#0D1130;--chipon:#ECEAFF;--chipontext:#141838;--fabshadow:rgba(34,211,238,.35);
+  background:linear-gradient(160deg,#0B1026 0%,#231C57 45%,#4C1D95 100%);
+}
+body[data-theme="paper"]{
+  --ink:#1F2937;--muted:#64748B;--card:#FFFFFF;--glass:#FFFFFF;
+  --accent:#2563EB;--accent2:#2563EB;--hero:#1F2937;--herosh:none;
+  --grad:linear-gradient(135deg,#2563EB,#1D4ED8);
+  --gradrun:linear-gradient(90deg,#60A5FA,#2563EB);
+  --gradfab:linear-gradient(135deg,#2563EB,#1D4ED8);
+  --node-bg:#fff;--nodemuted:#B6C2D2;--tickline:#CBD5E1;
+  --pathline:#C3CFDC;--addmilebg:#E8EEF5;--curline:#2563EB;--curring:rgba(37,99,235,.15);
+  --navbg:rgba(255,255,255,.95);
+  --cardline:#EEF2F6;--inputline:#D8E0E9;--inputbg:#fff;--chipbg:#EEF3F8;--track:#E5EAF0;
+  --shadow:0 6px 18px rgba(31,41,55,.10);--toastbg:#1F2937;--chipon:#1F2937;--chipontext:#fff;--fabshadow:rgba(37,99,235,.3);
+  background:linear-gradient(165deg,#F7F9FB,#EDF1F5);
+  animation:none;
+}
+body[data-theme="paper"] .addmile{color:var(--accent)}
+.sheet{--ink:#241436;--muted:#6E5F86;--inputline:#E9E1F6;--inputbg:#fff;--chipbg:#F2EDFA;--cardline:#F3EEFA;--tickline:#D9CCEF;--chipon:#241436;--chipontext:#fff}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.app{
+  max-width:520px;margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(var(--nav-h) + 34px + env(safe-area-inset-bottom));
+}
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:4px 2px 14px}
+.hello{color:var(--hero);text-shadow:var(--herosh)}
+.hello .hi{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hello .sub{font-size:.8rem;font-weight:600;opacity:.92;margin-top:3px}
+.head-btns{display:flex;gap:8px;align-items:center}
+.streak{
+  display:flex;align-items:center;gap:5px;
+  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:999px;padding:8px 13px;font-weight:800;font-size:.95rem;color:var(--ink);
+  box-shadow:var(--shadow);border:0;font-family:inherit;
+}
+.gear{width:40px;height:40px;border-radius:999px;border:0;background:var(--glass);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:var(--shadow);font-size:1.05rem;display:grid;place-items:center;color:var(--ink)}
+/* ---------- cards & text ---------- */
+.card{background:var(--card);border-radius:var(--radius);padding:16px 17px;box-shadow:var(--shadow);margin-bottom:14px}
+.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.big-num{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.muted{color:var(--muted);font-size:.8rem;font-weight:600}
+/* mission progress */
+.runway{position:relative;height:14px;border-radius:999px;background:var(--track);margin:14px 0 8px;overflow:visible}
+.runway .fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--gradrun);min-width:14px}
+.runway .plane{position:absolute;top:50%;font-size:1.25rem;transform:translate(-55%,-56%);filter:drop-shadow(0 2px 3px rgba(36,20,54,.3))}
+.mission-stats{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nextleg{margin-top:10px;padding-top:10px;border-top:1.5px dashed #E6DDF4;font-size:.83rem;font-weight:700}
+.nextleg span{color:var(--accent2)}
+/* ---------- tasks ---------- */
+.addrow{display:flex;gap:8px;margin-bottom:10px}
+.addrow input{
+  flex:1;border:2px solid var(--inputline);border-radius:14px;padding:11px 13px;font-size:16px;
+  font-family:inherit;font-weight:600;color:var(--ink);background:var(--inputbg);outline:none;min-width:0;
+}
+.addrow input:focus{border-color:var(--accent)}
+.addrow button{border:0;border-radius:14px;padding:0 16px;font-size:1.25rem;font-weight:800;color:#fff;
+  background:var(--grad);font-family:inherit}
+.prio-picker{display:flex;gap:6px;margin-bottom:14px}
+.pchip{border:2px solid transparent;border-radius:999px;padding:6px 12px;font-size:.74rem;font-weight:800;font-family:inherit;background:var(--chipbg);color:var(--muted)}
+.pchip[aria-pressed="true"]{background:var(--chipon);color:var(--chipontext)}
+.pchip[aria-pressed="true"].p-hi{background:var(--hi);color:#fff}
+.pchip[aria-pressed="true"].p-md{background:var(--md);color:#fff}
+.pchip[aria-pressed="true"].p-lo{background:var(--lo);color:#fff}
+.task{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1.5px solid var(--cardline)}
+.task:last-child{border-bottom:0}
+.tickbox{width:27px;height:27px;flex:none;border-radius:999px;border:2.5px solid var(--tickline);background:var(--inputbg);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:900;padding:0}
+.task.done .tickbox{background:var(--grad);border-color:transparent}
+.task .txt{flex:1;font-size:.92rem;font-weight:700;line-height:1.3;word-break:break-word}
+.task.done .txt{text-decoration:line-through;color:var(--muted);font-weight:600}
+.tag{flex:none;font-size:.62rem;font-weight:900;letter-spacing:.06em;padding:4px 8px;border-radius:999px;color:#fff}
+.tag.hi{background:var(--hi)}.tag.md{background:var(--md)}.tag.lo{background:var(--lo)}
+.del{flex:none;border:0;background:none;color:var(--nodemuted);font-size:1rem;padding:4px 2px}
+.done-head{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:800;font-size:.76rem;font-family:inherit;padding:6px 4px}
+.empty{padding:18px 6px;text-align:center;color:var(--muted);font-size:.85rem;font-weight:600}
+/* flight log */
+.log-entry{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1.5px solid var(--cardline)}
+.log-entry:last-child{border-bottom:0}
+.log-date{flex:none;font-size:.62rem;font-weight:900;color:var(--accent);background:var(--chipbg);border-radius:8px;padding:4px 7px;margin-top:1px;letter-spacing:.04em;white-space:nowrap}
+.log-entry .txt{flex:1;font-size:.86rem;font-weight:600;line-height:1.4;word-break:break-word}
+/* inbox */
+.inbox-item{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1.5px solid var(--cardline)}
+.inbox-item:last-child{border-bottom:0}
+.inbox-item .kind{flex:none;font-size:1rem}
+.inbox-item .txt{flex:1;font-size:.86rem;font-weight:600;line-height:1.35;word-break:break-word}
+.mini{border:0;border-radius:10px;background:var(--chipbg);color:var(--accent);font-weight:800;font-size:.68rem;padding:7px 10px;font-family:inherit;flex:none}
+/* ---------- journey ---------- */
+.leg{position:relative;padding:0 0 6px 44px;margin-bottom:8px}
+.leg::before{content:"";position:absolute;left:15px;top:34px;bottom:-8px;border-left:3px dashed var(--pathline)}
+.leg:last-child::before{display:none}
+.node{position:absolute;left:0;top:2px;width:33px;height:33px;border-radius:999px;display:grid;place-items:center;
+  font-size:.95rem;font-weight:900;background:var(--node-bg);color:var(--nodemuted);box-shadow:var(--shadow)}
+.leg.done .node{background:var(--grad);color:#fff}
+.leg.current .node{background:var(--node-bg);color:var(--ink);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.leg .card{margin-bottom:0;padding:13px 15px}
+.leg.current .card{border:2.5px solid var(--curline);box-shadow:0 0 0 4px var(--curring),var(--shadow)}
+.leg .lbl{font-size:.92rem;font-weight:800;line-height:1.25}
+.leg.done .lbl{color:var(--muted);}
+.leg .when{font-size:.74rem;font-weight:700;color:var(--muted);margin-top:2px}
+.leg .actions{margin-top:9px}
+.btn{border:0;border-radius:12px;padding:9px 14px;font-weight:800;font-size:.78rem;font-family:inherit;color:#fff;
+  background:var(--grad)}
+.btn.ghost{background:var(--chipbg);color:var(--accent)}
+.countdown-card{background:linear-gradient(135deg,#241436,#4C1D95);color:#fff;text-align:center;padding:20px 16px}
+.countdown-card .big-num{font-size:2.6rem;background:linear-gradient(90deg,#FBBF24,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.countdown-card .muted{color:#CDBBEF}
+/* ---------- papers ---------- */
+.ms-title{font-size:.95rem;font-weight:800;line-height:1.3;flex:1;word-break:break-word}
+.ms-head{display:flex;gap:8px;align-items:flex-start}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.stage{border:0;border-radius:999px;padding:7px 11px;font-size:.68rem;font-weight:800;font-family:inherit;background:var(--chipbg);color:var(--muted)}
+.stage.on{background:var(--grad);color:#fff}
+.stage.hit{background:#E9DCFB;color:var(--accent)}
+/* ---------- focus ---------- */
+.timer-wrap{display:flex;flex-direction:column;align-items:center;padding:22px 16px}
+.dial{position:relative;width:236px;height:236px;margin-bottom:14px}
+.dial svg{transform:rotate(-90deg)}
+.dial .time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .time .t{font-size:3.1rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dial .time .m{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+.timer-btns{display:flex;gap:9px}
+.timer-btns .btn{font-size:.9rem;padding:12px 22px}
+.dots{margin-top:14px;font-size:.85rem;letter-spacing:2px}
+.tstats{display:flex;gap:8px;margin-top:10px;width:100%}
+.tstat{flex:1;background:var(--chipbg);border-radius:12px;padding:8px 6px;text-align:center}
+.tstat .v{font-weight:800;font-size:.95rem}
+.tstat .l{font-size:.6rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+/* ---------- nav & fab ---------- */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(124,58,237,.12);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.nav-in{max-width:520px;margin:0 auto;display:flex;height:var(--nav-h)}
+.navbtn{flex:1;border:0;background:none;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9A8BB5;font-weight:800;font-size:.62rem}
+.navbtn .ico{font-size:1.28rem;line-height:1}
+.navbtn.on{color:var(--accent)}
+.navbtn.on .ico{transform:scale(1.14)}
+.fab{
+  position:fixed;right:18px;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));z-index:61;
+  width:58px;height:58px;border-radius:999px;border:0;color:#fff;font-size:1.9rem;font-weight:700;line-height:1;
+  background:var(--gradfab);background-size:200% 200%;
+  box-shadow:0 12px 28px var(--fabshadow);
+}
+/* ---------- sheets, toast, banner ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(36,20,54,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:26px 26px 0 0;
+  padding:18px 18px calc(20px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;
+  transform:translateY(105%);transition:transform .25s cubic-bezier(.2,.8,.3,1);max-height:82dvh;overflow:auto;
+}
+.sheet.show{transform:translateY(0)}
+.sheet h3{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+.sheet-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:999px;border:0;background:var(--chipbg);color:var(--muted);font-size:1rem;font-weight:800}
+.sheet textarea,.sheet input[type="date"],.sheet input[type="number"],.sheet textarea{
+  width:100%;border:2px solid var(--inputline);border-radius:14px;padding:11px 13px;font-size:16px;font-family:inherit;font-weight:600;color:var(--ink);outline:none;background:#fff}
+.sheet textarea{min-height:76px;resize:none}
+.sheet label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin:12px 0 5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .btn{width:100%;margin-top:14px;padding:13px;font-size:.92rem}
+.sheet .rowbtns{display:flex;gap:8px}
+.sheet .rowbtns .btn{margin-top:10px}
+#toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+  background:var(--toastbg);color:#fff;font-weight:800;font-size:.82rem;padding:11px 18px;border-radius:999px;z-index:80;
+  opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#storagenote{display:none;background:rgba(36,20,54,.75);color:#fff;font-size:.72rem;font-weight:700;border-radius:12px;padding:9px 12px;margin-bottom:12px;text-align:center}
+/* ---------- onboarding ---------- */
+#onboard{position:fixed;inset:0;z-index:65;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.ob-wrap{max-width:440px;margin:0 auto}
+.ob-logo{text-align:center;color:var(--hero);text-shadow:0 2px 14px rgba(36,20,54,.35);margin-bottom:16px}
+.ob-logo .plane{font-size:2.6rem;display:block;margin-bottom:4px}
+.ob-logo h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em}
+.ob-logo p{font-size:.85rem;font-weight:600;opacity:.92;margin-top:4px}
+.ob-dots{display:flex;justify-content:center;gap:7px;margin:0 0 14px}
+.ob-dots span{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.45)}
+.ob-dots span.on{background:#fff;transform:scale(1.25)}
+.ob-step{display:none}
+.ob-step.on{display:block;animation:pop .28s ease}
+.ob-step .card{padding:20px 18px}
+.ob-step h2{font-size:1.12rem;font-weight:800;margin-bottom:4px}
+.ob-step .sub{color:var(--muted);font-size:.82rem;font-weight:600;line-height:1.45;margin-bottom:14px}
+.ob-step label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin:13px 0 5px}
+.ob-step input[type="text"],.ob-step input[type="date"]{width:100%;border:2px solid var(--inputline);border-radius:14px;padding:12px 13px;font-size:16px;font-family:inherit;font-weight:600;color:var(--ink);outline:none;background:#fff}
+.ob-step input:focus{border-color:var(--accent)}
+.tmpl{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border:2.5px solid #EDE7F8;border-radius:16px;background:#fff;padding:13px 14px;margin-bottom:9px;font-family:inherit}
+.tmpl.on{border-color:var(--accent);background:#F7F2FE}
+.tmpl .ic{font-size:1.5rem;line-height:1.2}
+.tmpl .t{font-size:.9rem;font-weight:800;color:var(--ink)}
+.tmpl .d{font-size:.74rem;font-weight:600;color:var(--muted);line-height:1.4;margin-top:2px}
+.count-row{display:flex;gap:7px;flex-wrap:wrap}
+.count-row .pchip{min-width:44px;text-align:center;font-size:.9rem;padding:9px 0}
+.ob-nav{display:flex;gap:9px;margin-top:14px}
+.ob-nav .btn{flex:1;padding:14px;font-size:.95rem}
+.ob-nav .btn.ghost{flex:0 0 90px}
+/* ---------- milestone editing ---------- */
+.leg .toolrow{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.toolbtn{width:30px;height:30px;border-radius:9px;border:0;background:var(--chipbg);color:var(--accent);font-size:.8rem;font-weight:800;display:grid;place-items:center}
+.addmile{width:100%;border:2.5px dashed var(--pathline);background:var(--addmilebg);color:var(--hero);font-family:inherit;font-weight:800;font-size:.88rem;border-radius:16px;padding:13px;margin:2px 0 14px;text-shadow:0 1px 8px rgba(36,20,54,.3)}
+.checkrow{display:flex;align-items:center;gap:10px;padding:12px 2px 2px}
+.checkrow input{width:22px;height:22px;accent-color:var(--accent)}
+.checkrow span{font-size:.86rem;font-weight:700}
+.view{display:none}
+.view.on{display:block;animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  body{background-size:100% 100%}
+}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- ============ ONBOARDING ============ -->
+<div id="onboard" hidden>
+  <div class="ob-wrap">
+    <div class="ob-logo"><span class="plane">✈️</span><h1 id="ob-title">PhD Dashboard</h1><p>Your doctorate, front and centre.</p></div>
+    <div class="ob-dots" id="obdots"><span class="on"></span><span></span><span></span><span></span></div>
+
+    <div class="ob-step on" data-step="0">
+      <div class="card">
+        <h2>Welcome aboard 👋</h2>
+        <div class="sub">Two quick things so the dashboard talks to <i>you</i>.</div>
+        <label>Your first name</label>
+        <input type="text" id="ob-name" placeholder="e.g. Sam" autocomplete="off" maxlength="30">
+        <label>Supervisor's name <span style="text-transform:none;opacity:.7">(optional)</span></label>
+        <input type="text" id="ob-super" placeholder="e.g. Prof. Chen" autocomplete="off" maxlength="30">
+      </div>
+      <div class="ob-nav"><button class="btn" data-act="ob-next">Next →</button></div>
+    </div>
+
+    <div class="ob-step" data-step="1">
+      <div class="card">
+        <h2>Your flight window 🛫</h2>
+        <div class="sub">These power the progress bar and the days-to-landing countdown. Estimates are fine — you can change them any time.</div>
+        <label>Candidature started</label>
+        <input type="date" id="ob-start">
+        <label>Target submission</label>
+        <input type="date" id="ob-due">
+      </div>
+      <div class="ob-nav"><button class="btn ghost" data-act="ob-back">← Back</button><button class="btn" data-act="ob-next">Next →</button></div>
+    </div>
+
+    <div class="ob-step" data-step="2">
+      <div class="card">
+        <h2>What shape is your PhD? 🗺️</h2>
+        <div class="sub">This builds your Journey timeline. Every milestone stays fully editable afterwards.</div>
+        <div id="tmpls">
+          <button class="tmpl on" data-tmpl="studies"><span class="ic">🧪</span><span><span class="t">Studies-based</span><br><span class="d">A series of empirical studies — data collection milestones for each.</span></span></button>
+          <button class="tmpl" data-tmpl="pubs"><span class="ic">📄</span><span><span class="t">Thesis by publication</span><br><span class="d">A series of papers — a submission milestone for each.</span></span></button>
+          <button class="tmpl" data-tmpl="chapters"><span class="ic">📚</span><span><span class="t">Chapters-based</span><br><span class="d">A monograph — a full-draft milestone for each chapter.</span></span></button>
+          <button class="tmpl" data-tmpl="blank"><span class="ic">✍️</span><span><span class="t">Start blank</span><br><span class="d">Just takeoff and landing — build your own milestones.</span></span></button>
+        </div>
+        <div id="ob-countwrap">
+          <label>How many? <span id="ob-countlabel" style="text-transform:none;opacity:.7">(studies)</span></label>
+          <div class="count-row" id="obcount">
+            <button class="pchip" data-n="2">2</button>
+            <button class="pchip" data-n="3" aria-pressed="true">3</button>
+            <button class="pchip" data-n="4">4</button>
+            <button class="pchip" data-n="5">5</button>
+            <button class="pchip" data-n="6">6</button>
+          </div>
+        </div>
+      </div>
+      <div class="ob-nav"><button class="btn ghost" data-act="ob-back">← Back</button><button class="btn" data-act="ob-next">Next →</button></div>
+    </div>
+
+    <div class="ob-step" data-step="3">
+      <div class="card">
+        <h2>Mid-candidature checkpoint 🏅</h2>
+        <div class="sub">Most programs have a formal review early on. What's yours called?</div>
+        <div class="chips" id="obreview">
+          <button class="pchip" data-rev="Confirmation" aria-pressed="true">Confirmation (AU/NZ)</button>
+          <button class="pchip" data-rev="Candidacy exam">Candidacy (US/CA)</button>
+          <button class="pchip" data-rev="Upgrade/transfer">Upgrade (UK)</button>
+          <button class="pchip" data-rev="">Skip it</button>
+        </div>
+        <label>Or type your own</label>
+        <input type="text" id="ob-revcustom" placeholder="e.g. Proposal defence" autocomplete="off" maxlength="40">
+      </div>
+      <div class="ob-nav"><button class="btn ghost" data-act="ob-back">← Back</button><button class="btn" data-act="ob-finish">Build my dashboard 🎉</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <div id="storagenote">Preview mode — changes won't be saved here. On your phone they will. 💾</div>
+
+  <header>
+    <div class="hello">
+      <div class="hi" id="greet">✈️</div>
+      <div class="sub" id="datestr"></div>
+    </div>
+    <div class="head-btns">
+      <button class="streak" id="streakchip" data-act="streak-info" aria-label="Login streak">🔥 <span id="streakn">1</span></button>
+      <button class="gear" data-act="open-settings" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ============ TODAY ============ -->
+  <section class="view on" id="view-today">
+    <div class="card">
+      <div class="eyebrow">Mission progress</div>
+      <div class="mission-stats">
+        <div><span class="big-num" id="pct">–%</span> <span class="muted">flown</span></div>
+        <div class="muted"><b id="daysleft">–</b> days to landing 🛬</div>
+      </div>
+      <div class="runway"><div class="fill" id="fill"></div><div class="plane" id="plane">✈️</div></div>
+      <div class="muted" style="display:flex;justify-content:space-between"><span id="run-start"></span><span id="run-end"></span></div>
+      <div class="nextleg" id="nextleg"></div>
+    </div>
+
+    <div class="card" id="quotecard" style="display:none">
+      <div class="eyebrow" style="display:flex;justify-content:space-between;align-items:center">From your flight log
+        <button class="linkbtn" data-act="shuffle-quote" style="padding:0;font-size:.68rem">↻ another</button></div>
+      <div id="quotetext" style="font-size:.95rem;font-weight:700;line-height:1.45;font-style:italic"></div>
+      <div class="muted" id="quotedate" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Today's missions</div>
+      <div class="addrow">
+        <input id="taskin" type="text" placeholder="What needs doing?" enterkeyhint="done" autocomplete="off">
+        <button data-act="add-task" aria-label="Add task">＋</button>
+      </div>
+      <div class="prio-picker" id="priopick" role="group" aria-label="Priority">
+        <button class="pchip p-hi" data-prio="hi" aria-pressed="false">🔥 High</button>
+        <button class="pchip p-md" data-prio="md" aria-pressed="true">⚡ Medium</button>
+        <button class="pchip p-lo" data-prio="lo" aria-pressed="false">🌱 Low</button>
+      </div>
+      <div id="tasklist"></div>
+      <div id="donewrap">
+        <div class="done-head">
+          <span class="muted" id="donecount"></span>
+          <button class="linkbtn" data-act="clear-done">Clear done</button>
+        </div>
+        <div id="donelist"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Flight log — one line a day</div>
+      <div class="addrow">
+        <input id="jrnlin" type="text" placeholder="Most interesting thing you learned today…" enterkeyhint="done" autocomplete="off">
+        <button data-act="save-log" aria-label="Save log entry" style="font-size:1rem">✓</button>
+      </div>
+      <div id="loglist"></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" style="display:flex;justify-content:space-between;align-items:center">Inbox — captured on the fly
+        <button class="mini" data-act="open-capture-idea">＋ Add</button></div>
+      <div id="inboxlist"></div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section class="view" id="view-journey">
+    <div id="legs"></div>
+    <button class="addmile" data-act="mile-add">＋ Add a milestone</button>
+    <div class="card countdown-card">
+      <div class="eyebrow" style="color:#FBBF24">Landing — thesis submission</div>
+      <div class="big-num" id="daysleft2">–</div>
+      <div class="muted"><span id="landsub">days to landing</span> · you've got this 🛬🎓</div>
+    </div>
+  </section>
+
+  <!-- ============ PAPERS ============ -->
+  <section class="view" id="view-papers">
+    <div id="mslist"></div>
+    <button class="btn" style="width:100%;padding:13px" data-act="add-ms">＋ Add a manuscript</button>
+  </section>
+
+  <!-- ============ FOCUS ============ -->
+  <section class="view" id="view-focus">
+    <div class="card timer-wrap">
+      <div class="dial">
+        <svg width="236" height="236" viewBox="0 0 236 236">
+          <circle cx="118" cy="118" r="106" fill="none" stroke="#F0EAF9" stroke-width="14"/>
+          <circle id="ring" cx="118" cy="118" r="106" fill="none" stroke="url(#g1)" stroke-width="14"
+            stroke-linecap="round" stroke-dasharray="666" stroke-dashoffset="0"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7C3AED"/><stop offset=".55" stop-color="#EC4899"/><stop offset="1" stop-color="#F97316"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="time"><span class="m" id="tmode">Focus</span><span class="t" id="tclock">25:00</span></div>
+      </div>
+      <div class="timer-btns">
+        <button class="btn" id="tstart" data-act="timer-start">Start focus</button>
+        <button class="btn ghost" data-act="timer-reset">Reset</button>
+      </div>
+      <div class="dots" id="tdots"></div>
+      <div class="tstats" id="tstats"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow" id="whymin">Why 35 minutes?</div>
+      <div class="muted" style="line-height:1.5">One focus block at a time. Land the small stuff, the thesis follows. Adjust lengths in ⚙️ settings.</div>
+    </div>
+  </section>
+</div>
+
+<!-- nav -->
+<nav>
+  <div class="nav-in">
+    <button class="navbtn on" data-view="today"><span class="ico">☀️</span>Today</button>
+    <button class="navbtn" data-view="journey"><span class="ico">✈️</span>Journey</button>
+    <button class="navbtn" data-view="papers"><span class="ico">📄</span>Papers</button>
+    <button class="navbtn" data-view="focus"><span class="ico">⏱️</span>Focus</button>
+  </div>
+</nav>
+<button class="fab" data-act="open-capture" aria-label="Quick capture">＋</button>
+
+<!-- capture sheet -->
+<div class="backdrop" id="backdrop" data-act="close-sheets"></div>
+<div class="sheet" id="capsheet">
+  <button class="sheet-x" data-act="close-sheets" aria-label="Close">✕</button>
+  <h3>⚡ Quick capture</h3>
+  <textarea id="capin" placeholder="Log it before it evaporates…"></textarea>
+  <label>Save as</label>
+  <div class="chips" id="capkind">
+    <button class="pchip" data-kind="task" aria-pressed="true">✅ Task for today</button>
+    <button class="pchip" data-kind="idea" aria-pressed="false">💡 Idea</button>
+    <button class="pchip" data-kind="note" aria-pressed="false">📝 Note</button>
+  </div>
+  <div class="chips" id="capprio" style="margin-top:8px">
+    <button class="pchip p-hi" data-prio="hi" aria-pressed="false">🔥 High</button>
+    <button class="pchip p-md" data-prio="md" aria-pressed="true">⚡ Medium</button>
+    <button class="pchip p-lo" data-prio="lo" aria-pressed="false">🌱 Low</button>
+  </div>
+  <button class="btn" data-act="save-capture">Capture it</button>
+</div>
+
+<!-- settings sheet -->
+<div class="sheet" id="setsheet">
+  <button class="sheet-x" data-act="close-sheets" aria-label="Close">✕</button>
+  <h3>⚙️ Dashboard settings</h3>
+  <div class="set-grid">
+    <div><label>Your name</label><input type="text" id="set-name" maxlength="30"></div>
+    <div><label>Supervisor</label><input type="text" id="set-super" maxlength="30"></div>
+    <div><label>Candidature start</label><input type="date" id="set-start"></div>
+    <div><label>Submission target</label><input type="date" id="set-due"></div>
+    <div><label>Focus (min)</label><input type="number" id="set-work" min="5" max="120" inputmode="numeric"></div>
+    <div><label>Break (min)</label><input type="number" id="set-brk" min="1" max="60" inputmode="numeric"></div>
+  </div>
+  <div class="checkrow"><input type="checkbox" id="set-papers"><span>Show the Papers tab (manuscript pipeline)</span></div>
+  <label>Look &amp; feel</label>
+  <div class="chips" id="themechips">
+    <button class="pchip" data-theme-pick="sunset">🌅 Sunset</button>
+    <button class="pchip" data-theme-pick="midnight">🌌 Midnight</button>
+    <button class="pchip" data-theme-pick="paper">📄 Paper</button>
+  </div>
+  <button class="btn" data-act="save-settings">Save settings</button>
+  <label>Backup</label>
+  <div class="rowbtns">
+    <button class="btn ghost" data-act="export-data">Export data</button>
+    <button class="btn ghost" data-act="import-data">Import data</button>
+  </div>
+  <textarea id="io" placeholder="Export puts your data here to copy. To import, paste a backup and tap Import." style="margin-top:10px"></textarea>
+</div>
+
+<!-- milestone edit sheet -->
+<div class="sheet" id="milesheet">
+  <button class="sheet-x" data-act="close-sheets" aria-label="Close">✕</button>
+  <h3 id="ms-title">✏️ Edit milestone</h3>
+  <label>Milestone</label>
+  <input type="text" id="mile-label" maxlength="80" autocomplete="off" style="width:100%;border:2px solid #E9E1F6;border-radius:14px;padding:11px 13px;font-size:16px;font-family:inherit;font-weight:600;color:var(--ink);outline:none">
+  <label>Subtitle / timing (freeform)</label>
+  <input type="text" id="mile-when" maxlength="80" autocomplete="off" placeholder="e.g. underway now · wrap Mar 2027" style="width:100%;border:2px solid #E9E1F6;border-radius:14px;padding:11px 13px;font-size:16px;font-family:inherit;font-weight:600;color:var(--ink);outline:none">
+  <div class="checkrow"><input type="checkbox" id="mile-study"><span>Counts toward the big "all done" celebration</span></div>
+  <button class="btn" data-act="mile-save">Save milestone</button>
+  <button class="btn ghost" data-act="mile-delete" id="mile-delete" style="margin-top:8px">Delete milestone</button>
+</div>
+
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+/* ============ brand (swap these for the Masters Dashboard reskin) ============ */
+var BRAND={name:"PhD Dashboard",noun:"PhD",doctor:"Dr"};
+
+/* ============ storage (falls back to memory in previews) ============ */
+var KEY="phd-dashboard-v2", mem={}, persistent=true;
+try{localStorage.setItem("__t","1");localStorage.removeItem("__t");}catch(e){persistent=false;}
+function rawGet(){try{return persistent?localStorage.getItem(KEY):mem[KEY];}catch(e){return mem[KEY];}}
+function rawSet(v){try{if(persistent){localStorage.setItem(KEY,v);return;}}catch(e){}mem[KEY]=v;}
+if(!persistent){document.getElementById("storagenote").style.display="block";}
+
+/* ============ state ============ */
+var DEFAULT={
+  v:2,
+  onboarded:false,
+  profile:{name:"",supervisor:""},
+  settings:{start:"",due:"",work:25,brk:5,showPapers:true,theme:"sunset"},
+  streak:{count:0,last:null},
+  journal:[],
+  tasks:[],
+  inbox:[],
+  mss:[],
+  miles:[],
+  focus:{sessions:[],mode:"work",endAt:null,remMs:null}
+};
+function stageDefs(){
+  var sup=state&&state.profile&&state.profile.supervisor;
+  return ["Drafting","With "+(sup||"supervisor"),"Submitted","Under review","In revision","Resubmitted","Accepted","Published"];
+}
+function migrateV1(old){
+  var s=JSON.parse(JSON.stringify(DEFAULT));
+  s.onboarded=true;
+  s.profile={name:"Dan",supervisor:"Mark"};
+  s.settings={start:old.settings.start||"2025-01-01",due:old.settings.due||"2027-12-01",
+    work:old.settings.work||25,brk:old.settings.brk||5,showPapers:true};
+  s.streak=old.streak||s.streak;s.journal=old.journal||[];s.tasks=old.tasks||[];s.inbox=old.inbox||[];
+  var map={"Drafting":0,"With Mark":1,"Submitted":2,"Under review":3,"In revision":4,"Resubmitted":5,"Accepted":6,"Published":7};
+  s.mss=(old.mss||[]).map(function(m){return {id:m.id,title:m.title,stage:map[m.status]!=null?map[m.status]:0};});
+  s.miles=old.miles||[];s.focus=old.focus||s.focus;
+  return s;
+}
+var state;
+try{var saved=rawGet();state=saved?JSON.parse(saved):JSON.parse(JSON.stringify(DEFAULT));}
+catch(e){state=JSON.parse(JSON.stringify(DEFAULT));}
+if(state.v===1){state=migrateV1(state);}
+if(!Array.isArray(state.journal)){state.journal=[];}
+if(!state.profile){state.profile={name:"",supervisor:""};}
+if(state.settings.showPapers==null){state.settings.showPapers=true;}
+if(!state.settings.theme){state.settings.theme="sunset";}
+state.journal.forEach(function(j){if(!j.id){j.id="j"+Math.random().toString(36).slice(2,9);}if(!j.ts){j.ts=0;}});
+function save(){rawSet(JSON.stringify(state));}
+function uid(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ============ dates ============ */
+function dayStr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parseLocal(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmtMY(ds){return parseLocal(ds).toLocaleDateString("en-AU",{month:"short",year:"numeric"});}
+function fmtDay(ds){return parseLocal(ds).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"});}
+var DAY=86400000;
+
+/* ============ toast ============ */
+var toastT=null;
+function toast(msg,ms){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},ms||2400);}
+
+/* ============ confetti engine ============ */
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var cv=document.getElementById("fx"),ctx=cv.getContext("2d"),parts=[],W=0,H=0,DPR=1;
+var THEME_COLORS={
+  sunset:["#FFD447","#34D399","#38BDF8","#FF5E7A","#A855F7","#FF9E2C","#FFFFFF"],
+  midnight:["#22D3EE","#A78BFA","#FBBF24","#34D399","#F472B6","#FFFFFF"],
+  paper:["#2563EB","#93C5FD","#F59E0B","#10B981","#64748B","#1F2937"]
+};
+var COLORS=THEME_COLORS.sunset.slice();
+function applyTheme(){
+  var t=state.settings.theme||"sunset";
+  if(t==="sunset"){document.body.removeAttribute("data-theme");}
+  else{document.body.setAttribute("data-theme",t);}
+  COLORS=THEME_COLORS[t]||THEME_COLORS.sunset;
+}
+function sizeCanvas(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+sizeCanvas();window.addEventListener("resize",sizeCanvas);
+function mkAmbient(){return {x:Math.random()*W,y:Math.random()*H,vx:0,vy:.3+Math.random()*.5,rot:Math.random()*6.3,
+  vr:(Math.random()-.5)*.06,w:8+Math.random()*6,h:10+Math.random()*7,color:COLORS[Math.floor(Math.random()*COLORS.length)],
+  sway:Math.random()*6.3,alpha:.5,ambient:true};}
+if(!reduced){for(var a=0;a<16;a++){parts.push(mkAmbient());}}
+function burst(x,y,n,power){if(reduced)return;power=power||1;
+  for(var i=0;i<n;i++){var ang=Math.random()*Math.PI*2,sp=(2+Math.random()*5.5)*power;
+    parts.push({x:x,y:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-3.5*power,rot:Math.random()*6.3,
+      vr:(Math.random()-.5)*.4,w:8+Math.random()*7,h:11+Math.random()*8,
+      color:COLORS[Math.floor(Math.random()*COLORS.length)],ttl:80+Math.random()*60,age:0,alpha:1});}}
+function burstFrom(el,n,power){if(!el)return;var r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n,power);}
+function mega(){if(reduced)return;var i;
+  for(i=0;i<5;i++){(function(k){setTimeout(function(){burst(W*(0.15+0.175*k),H*0.18,42,1.35);},k*130);})(i);}
+  setTimeout(function(){burst(W/2,H/2,60,1.6);},700);}
+function frame(){
+  if(!document.hidden&&parts.length){ctx.clearRect(0,0,W,H);
+    for(var i=parts.length-1;i>=0;i--){var p=parts[i];
+      if(p.ambient){p.sway+=.012;p.x+=Math.sin(p.sway)*.4;p.y+=p.vy;p.rot+=p.vr;
+        if(p.y>H+12){p.y=-12;p.x=Math.random()*W;}}
+      else{p.age++;p.vy+=.13;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+        p.alpha=p.age>p.ttl-30?Math.max(0,(p.ttl-p.age)/30):1;
+        if(p.age>=p.ttl||p.y>H+30){parts.splice(i,1);continue;}}
+      ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ============ streak ============ */
+function tickStreak(){
+  var today=dayStr(new Date());var y=new Date(Date.now()-DAY);var yester=dayStr(y);
+  var s=state.streak;
+  if(s.last!==today){
+    if(s.last===yester){s.count++;}else{s.count=1;}
+    s.last=today;save();
+    setTimeout(function(){toast(s.count>1?("🔥 Day "+s.count+" on deck — streak alive!"):"🔥 Day 1 on deck. Welcome back, pilot.");
+      burst(W-70,80,22,1);},600);
+  }
+}
+
+/* ============ header ============ */
+function renderGreet(){
+  var name=state.profile.name;
+  var h=new Date().getHours(),g;
+  if(h>=5&&h<12){g="Morning";}else if(h<17){g="Afternoon";}else if(h<22){g="Evening";}else{g="Night-owl mode";}
+  g+=(name?", "+name:"");g+=" "+(h>=5&&h<12?"☀️":h<17?"✈️":h<22?"🌆":"🦉");
+  var allDone=state.miles.length&&state.miles.every(function(m){return m.done;});
+  if(allDone){g=BRAND.doctor+" "+(name||"You")+" has landed 🎓";}
+  document.getElementById("greet").textContent=g;
+  var phrases=["cleared for takeoff","one focus block at a time","tick something small first","the thesis is built daily","science needs snacks too","future "+BRAND.doctor+" "+(name||"You")+" thanks you"];
+  var d=new Date();var doy=Math.floor((d-new Date(d.getFullYear(),0,0))/DAY);
+  document.getElementById("datestr").textContent=
+    d.toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"})+" — "+phrases[doy%phrases.length];
+  document.getElementById("streakn").textContent=state.streak.count||0;
+}
+
+/* ============ renders ============ */
+function prioRank(p){return p==="hi"?0:p==="md"?1:2;}
+var PRIO_TAG={hi:'<span class="tag hi">HIGH</span>',md:'<span class="tag md">MED</span>',lo:'<span class="tag lo">LOW</span>'};
+
+function renderMission(){
+  var s=state.settings;
+  if(!s.start||!s.due){return;}
+  var st=parseLocal(s.start),du=parseLocal(s.due),now=new Date();
+  var pct=Math.max(0,Math.min(1,(now-st)/(du-st)||0));
+  var days=Math.max(0,Math.ceil((du-now)/DAY));
+  document.getElementById("pct").textContent=Math.round(pct*100)+"%";
+  document.getElementById("daysleft").textContent=days;
+  document.getElementById("daysleft2").textContent=days;
+  document.getElementById("landsub").textContent="days until "+fmtMY(s.due);
+  document.getElementById("run-start").textContent=fmtMY(s.start);
+  document.getElementById("run-end").textContent=fmtMY(s.due);
+  document.getElementById("fill").style.width=(pct*100)+"%";
+  document.getElementById("plane").style.left=(pct*100)+"%";
+  var next=state.miles.find(function(m){return !m.done&&!m.auto;});
+  document.getElementById("nextleg").innerHTML=next?("Next leg → <span>"+esc(next.label)+"</span>"):"All legs flown. Absolute legend. 🎓";
+}
+function renderTasks(){
+  var open=state.tasks.filter(function(t){return !t.done;}).sort(function(a,b){return prioRank(a.prio)-prioRank(b.prio)||a.at-b.at;});
+  var done=state.tasks.filter(function(t){return t.done;});
+  var list=document.getElementById("tasklist");
+  list.innerHTML=open.length?open.map(function(t){
+    return '<div class="task"><button class="tickbox" data-act="tick-task" data-id="'+t.id+'" aria-label="Complete task"></button>'+
+      '<div class="txt">'+esc(t.text)+'</div>'+PRIO_TAG[t.prio]+
+      '<button class="del" data-act="del-task" data-id="'+t.id+'" aria-label="Delete task">✕</button></div>';
+  }).join(""):'<div class="empty">Runway clear ✨ Add a mission above.</div>';
+  document.getElementById("donelist").innerHTML=done.map(function(t){
+    return '<div class="task done"><button class="tickbox" data-act="tick-task" data-id="'+t.id+'" aria-label="Un-complete task">✓</button>'+
+      '<div class="txt">'+esc(t.text)+'</div></div>';}).join("");
+  document.getElementById("donecount").textContent=done.length?("Done today: "+done.length+" 🎉"):"";
+  document.getElementById("donewrap").style.display=done.length?"block":"none";
+}
+var showAllLog=false;
+function renderJournal(){
+  var today=dayStr(new Date());
+  var sorted=state.journal.slice().sort(function(a,b){return a.d<b.d?1:(a.d>b.d?-1:(a.ts<b.ts?1:-1));});
+  var shown=showAllLog?sorted:sorted.slice(0,5);
+  var html=shown.map(function(j){
+    return '<div class="log-entry"><span class="log-date">'+(j.d===today?"Today":fmtDay(j.d))+'</span><div class="txt">'+esc(j.text)+'</div>'+
+      '<button class="del" data-act="del-log" data-id="'+j.id+'" aria-label="Delete entry">✕</button></div>';
+  }).join("");
+  if(sorted.length>5){html+='<button class="linkbtn" data-act="toggle-log">'+(showAllLog?"Show recent":"Show all ("+sorted.length+")")+'</button>';}
+  if(!sorted.length){html='<div class="empty">Your log starts today — one line before bed ✍️</div>';}
+  document.getElementById("loglist").innerHTML=html;
+}
+var lastQuoteId=null;
+function renderQuote(){
+  var qc=document.getElementById("quotecard");
+  if(!state.journal.length){qc.style.display="none";return;}
+  var pool=state.journal.length>1?state.journal.filter(function(j){return j.id!==lastQuoteId;}):state.journal;
+  var pick=pool[Math.floor(Math.random()*pool.length)];
+  lastQuoteId=pick.id;
+  qc.style.display="block";
+  document.getElementById("quotetext").textContent="“"+pick.text+"”";
+  document.getElementById("quotedate").textContent="— you, "+fmtDay(pick.d);
+}
+function renderInbox(){
+  var KIND={idea:"💡",note:"📝",task:"✅"};
+  var el=document.getElementById("inboxlist");
+  el.innerHTML=state.inbox.length?state.inbox.map(function(i){
+    return '<div class="inbox-item"><span class="kind">'+KIND[i.kind]+'</span><div class="txt">'+esc(i.text)+'</div>'+
+      '<button class="mini" data-act="promote-inbox" data-id="'+i.id+'">→ task</button>'+
+      '<button class="del" data-act="del-inbox" data-id="'+i.id+'" aria-label="Delete">✕</button></div>';
+  }).join(""):'<div class="empty">Nothing captured yet. Tap ＋ when inspiration strikes ⚡</div>';
+}
+function renderJourney(){
+  var cur=state.miles.find(function(m){return !m.done&&!m.auto;});
+  var last=state.miles.length-1;
+  var html=state.miles.map(function(m,idx){
+    var cls=m.done?"done":(cur&&cur.id===m.id?"current":"");
+    var nodeIcon=m.done?"✓":(cur&&cur.id===m.id?"✈️":m.icon);
+    var tools='<div class="toolrow">'+
+      '<button class="toolbtn" data-act="mile-edit" data-id="'+m.id+'" aria-label="Edit milestone">✏️</button>'+
+      (idx>0?'<button class="toolbtn" data-act="mile-up" data-id="'+m.id+'" aria-label="Move up">▲</button>':"")+
+      (idx<last?'<button class="toolbtn" data-act="mile-down" data-id="'+m.id+'" aria-label="Move down">▼</button>':"")+
+      '</div>';
+    var action="";
+    if(m.auto){
+      var sd=state.miles.filter(function(x){return x.study;});
+      var nd=sd.filter(function(x){return x.done;}).length;
+      action='<div class="actions muted">'+nd+"/"+sd.length+" ticked"+(m.done?" — 🎊 DONE!":"")+'</div>';
+    }else if(!m.done){
+      action='<div class="actions"><button class="btn" data-act="mile-done" data-id="'+m.id+'">'+(m.landing?"Submitted! 🎓":"Mark done 🎉")+'</button></div>';
+    }else{
+      action='<div class="actions"><button class="linkbtn" data-act="mile-undo" data-id="'+m.id+'">Undo</button></div>';
+    }
+    return '<div class="leg '+cls+'"><div class="node">'+nodeIcon+'</div><div class="card" style="position:relative">'+tools+
+      '<div class="lbl" style="padding-right:96px">'+m.icon+" "+esc(m.label)+'</div>'+
+      (m.when?'<div class="when">'+esc(m.when)+'</div>':"")+action+'</div></div>';
+  }).join("");
+  document.getElementById("legs").innerHTML=html||'<div class="card"><div class="empty">No milestones yet — add your first below 🗺️</div></div>';
+}
+function renderPapers(){
+  var defs=stageDefs();
+  var el=document.getElementById("mslist");
+  el.innerHTML=state.mss.length?state.mss.map(function(ms){
+    var idx=ms.stage||0;
+    var chips=defs.map(function(s,i){
+      var c=i===idx?"on":(i<idx?"hit":"");
+      return '<button class="stage '+c+'" data-act="ms-stage" data-id="'+ms.id+'" data-stage="'+i+'">'+esc(s)+'</button>';
+    }).join("");
+    return '<div class="card" data-msid="'+ms.id+'"><div class="ms-head"><div class="ms-title" id="mst-'+ms.id+'">'+esc(ms.title)+'</div>'+
+      '<button class="mini" data-act="ms-edit" data-id="'+ms.id+'">✏️</button>'+
+      '<button class="del" data-act="ms-del" data-id="'+ms.id+'" aria-label="Delete manuscript">✕</button></div>'+
+      '<div class="stages">'+chips+'</div></div>';
+  }).join(""):'<div class="card"><div class="empty">No manuscripts yet — add one below 📄</div></div>';
+}
+function renderNav(){
+  var btn=document.querySelector('.navbtn[data-view="papers"]');
+  btn.style.display=state.settings.showPapers?"":"none";
+  if(!state.settings.showPapers&&document.getElementById("view-papers").classList.contains("on")){show("today");}
+}
+
+/* ============ timer ============ */
+var F=state.focus;
+function tTotalMs(){return (F.mode==="work"?state.settings.work:state.settings.brk)*60000;}
+function fmt(ms){ms=Math.max(0,ms);var s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function sumMins(f){return state.focus.sessions.filter(f).reduce(function(a,s){return a+s.min;},0);}
+function fmtHM(m){var h=Math.floor(m/60),r=m%60;return h?("" + h + "h" + (r?" "+r+"m":"")):(r+"m");}
+function focusTallies(){
+  var t=dayStr(new Date());var now=new Date();
+  var sow=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()).getTime(); /* Sunday 00:00 */
+  return {day:sumMins(function(s){return s.d===t;}),
+          week:sumMins(function(s){return parseLocal(s.d).getTime()>=sow;}),
+          total:sumMins(function(){return true;})};
+}
+function todayCount(){var t=dayStr(new Date());return state.focus.sessions.filter(function(s){return s.d===t;}).length;}
+function renderTimer(){
+  var total=tTotalMs(),rem;
+  if(F.endAt){rem=F.endAt-Date.now();}else if(F.remMs!=null){rem=F.remMs;}else{rem=total;}
+  rem=Math.max(0,rem);
+  document.getElementById("tclock").textContent=fmt(rem);
+  document.getElementById("tmode").textContent=F.mode==="work"?"Focus":"Break ☕";
+  var ring=document.getElementById("ring");
+  ring.style.strokeDashoffset=String(666*(1-rem/total));
+  var b=document.getElementById("tstart");
+  b.textContent=F.endAt?"Pause":(F.remMs!=null?"Resume":(F.mode==="work"?"Start focus":"Start break"));
+  var why=document.getElementById("whymin");if(why){why.textContent="Why "+state.settings.work+" minutes?";}
+  var n=todayCount();
+  document.getElementById("tdots").textContent=n?"🍅".repeat(Math.min(n,12)):"";
+  var T=focusTallies();
+  document.getElementById("tstats").innerHTML=
+    '<div class="tstat"><div class="v">'+fmtHM(T.day)+'</div><div class="l">Today</div></div>'+
+    '<div class="tstat"><div class="v">'+fmtHM(T.week)+'</div><div class="l">This week</div></div>'+
+    '<div class="tstat"><div class="v">'+fmtHM(T.total)+'</div><div class="l">All-time</div></div>';
+}
+function completeSession(quiet){
+  if(F.mode==="work"){
+    state.focus.sessions.push({d:dayStr(new Date()),min:state.settings.work});
+    F.mode="brk";F.endAt=null;F.remMs=null;save();
+    if(!quiet){burst(W/2,H/2,70,1.4);}
+    toast("Focus block landed! 🍅 Break time ☕");
+  }else{
+    F.mode="work";F.endAt=null;F.remMs=null;save();
+    toast("Break over — ready for another? 💪");
+  }
+  renderTimer();
+}
+if(F.endAt&&F.endAt<=Date.now()){completeSession(true);}
+setInterval(function(){
+  if(F.endAt){
+    if(F.endAt-Date.now()<=0){completeSession(false);}
+    else{renderTimer();}
+  }
+},300);
+
+/* ============ auto milestones ============ */
+function checkAuto(){
+  var studies=state.miles.filter(function(m){return m.study;});
+  var everyDone=studies.length>0&&studies.every(function(m){return m.done;});
+  state.miles.forEach(function(m){
+    if(!m.auto){return;}
+    if(everyDone&&!m.done){m.done=true;save();mega();toast("🎊 "+m.label.toUpperCase()+" — wheels up!",3600);}
+    if(!everyDone&&m.done){m.done=false;save();}
+  });
+}
+
+/* ============ views & sheets ============ */
+function show(view){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+view);});
+  document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("on",b.dataset.view===view);});
+  window.scrollTo(0,0);
+}
+function openSheet(id){document.getElementById("backdrop").classList.add("show");document.getElementById(id).classList.add("show");}
+function closeSheets(){document.getElementById("backdrop").classList.remove("show");
+  document.querySelectorAll(".sheet").forEach(function(s){s.classList.remove("show");});}
+function pickedPrio(container){var b=container.querySelector('[aria-pressed="true"][data-prio]');return b?b.dataset.prio:"md";}
+function pickedKind(){var b=document.querySelector('#capkind [aria-pressed="true"]');return b?b.dataset.kind:"task";}
+
+/* ============ onboarding ============ */
+var NUM=["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣"];
+var obStep=0;
+function obShow(n){
+  obStep=n;
+  document.querySelectorAll(".ob-step").forEach(function(s){s.classList.toggle("on",+s.dataset.step===n);});
+  document.querySelectorAll("#obdots span").forEach(function(d,i){d.classList.toggle("on",i===n);});
+  var cw=document.getElementById("ob-countwrap");
+  if(n===2){var t=pickedTmpl();cw.style.display=t==="blank"?"none":"block";
+    document.getElementById("ob-countlabel").textContent="("+({studies:"studies",pubs:"papers",chapters:"chapters"}[t]||"")+")";}
+}
+function pickedTmpl(){var b=document.querySelector("#tmpls .tmpl.on");return b?b.dataset.tmpl:"studies";}
+function pickedCount(){var b=document.querySelector('#obcount [aria-pressed="true"]');return b?+b.dataset.n:3;}
+function pickedReview(){
+  var custom=document.getElementById("ob-revcustom").value.trim();
+  if(custom){return custom;}
+  var b=document.querySelector('#obreview [aria-pressed="true"]');return b?b.dataset.rev:"";
+}
+function buildMiles(tmpl,n,rev,startStr,dueStr){
+  var miles=[];var today=new Date();
+  miles.push({id:uid(),icon:"🛫",label:"Takeoff — candidature commenced",when:fmtMY(startStr),done:parseLocal(startStr)<=today});
+  if(rev){miles.push({id:uid(),icon:"🏅",label:rev,when:"",done:false});}
+  var unit={studies:["Study"," — data collection","All data collected","every study"],
+            pubs:["Paper"," — submitted","All papers submitted","every paper"],
+            chapters:["Chapter"," — full draft","Full draft complete","every chapter"]}[tmpl];
+  if(unit){
+    for(var i=1;i<=n;i++){miles.push({id:uid(),icon:NUM[i-1],label:unit[0]+" "+i+unit[1],when:"",done:false,study:true});}
+    miles.push({id:uid(),icon:"🎊",label:unit[2],when:"Auto-celebrates when "+unit[3]+" is ticked",done:false,auto:true});
+  }
+  miles.push({id:uid(),icon:"🎓",label:"Landing — thesis submitted",when:fmtMY(dueStr),done:false,landing:true});
+  return miles;
+}
+function setAppVisible(on){
+  document.querySelector(".app").style.display=on?"":"none";
+  document.querySelector("nav").style.display=on?"":"none";
+  document.querySelector(".fab").style.display=on?"":"none";
+  var ob=document.getElementById("onboard");
+  if(on){ob.setAttribute("hidden","");}else{ob.removeAttribute("hidden");}
+}
+function initOnboard(){
+  setAppVisible(false);
+  var t=new Date();
+  document.getElementById("ob-start").value=dayStr(t);
+  document.getElementById("ob-due").value=dayStr(new Date(t.getFullYear()+3,t.getMonth()+6,Math.min(t.getDate(),28)));
+  obShow(0);
+}
+function finishOnboard(){
+  var name=document.getElementById("ob-name").value.trim();
+  var sup=document.getElementById("ob-super").value.trim();
+  var start=document.getElementById("ob-start").value;
+  var due=document.getElementById("ob-due").value;
+  state.profile.name=name;state.profile.supervisor=sup;
+  state.settings.start=start;state.settings.due=due;
+  state.miles=buildMiles(pickedTmpl(),pickedCount(),pickedReview(),start,due);
+  state.onboarded=true;
+  state.streak={count:1,last:dayStr(new Date())};
+  save();
+  setAppVisible(true);
+  renderAll();
+  mega();
+  toast("Welcome to the flight deck"+(name?", "+name:"")+" ✈️",3200);
+}
+
+/* ============ actions ============ */
+var editingMile=null;
+document.addEventListener("click",function(e){
+  var tpick=e.target.closest("[data-theme-pick]");
+  if(tpick){state.settings.theme=tpick.dataset.themePick;save();applyTheme();
+    document.querySelectorAll("#themechips .pchip").forEach(function(c){c.setAttribute("aria-pressed",c===tpick?"true":"false");});
+    toast("Theme: "+tpick.textContent.trim()+" ✓");return;}
+  var tmpl=e.target.closest(".tmpl");
+  if(tmpl){document.querySelectorAll("#tmpls .tmpl").forEach(function(x){x.classList.toggle("on",x===tmpl);});obShow(2);return;}
+  var pchip=e.target.closest(".pchip");
+  if(pchip&&pchip.dataset.n){pchip.parentElement.querySelectorAll(".pchip").forEach(function(c){c.setAttribute("aria-pressed",c===pchip?"true":"false");});return;}
+  if(pchip&&pchip.dataset.rev!=null){pchip.parentElement.querySelectorAll(".pchip").forEach(function(c){c.setAttribute("aria-pressed",c===pchip?"true":"false");});
+    document.getElementById("ob-revcustom").value="";return;}
+  if(pchip&&pchip.dataset.prio){var grp=pchip.parentElement;
+    grp.querySelectorAll(".pchip").forEach(function(c){c.setAttribute("aria-pressed",c===pchip?"true":"false");});return;}
+  if(pchip&&pchip.dataset.kind){document.querySelectorAll("#capkind .pchip").forEach(function(c){c.setAttribute("aria-pressed",c===pchip?"true":"false");});
+    document.getElementById("capprio").style.display=pchip.dataset.kind==="task"?"flex":"none";return;}
+  var nav=e.target.closest(".navbtn");if(nav){show(nav.dataset.view);return;}
+  var el=e.target.closest("[data-act]");if(!el){return;}
+  var act=el.dataset.act,id=el.dataset.id,t;
+  switch(act){
+    case "ob-next":
+      if(obStep===1){
+        var s=document.getElementById("ob-start").value,d=document.getElementById("ob-due").value;
+        if(!s||!d){toast("Both dates, please ✍️");return;}
+        if(parseLocal(d)<=parseLocal(s)){toast("Landing has to come after takeoff 😄");return;}
+      }
+      obShow(obStep+1);break;
+    case "ob-back":obShow(obStep-1);break;
+    case "ob-finish":finishOnboard();break;
+    case "add-task":
+      var inp=document.getElementById("taskin");var txt=inp.value.trim();
+      if(!txt){toast("Type a mission first ✍️");return;}
+      state.tasks.push({id:uid(),text:txt,prio:pickedPrio(document.getElementById("priopick")),done:false,at:Date.now()});
+      inp.value="";save();renderTasks();toast("Mission added ✅");break;
+    case "tick-task":
+      t=state.tasks.find(function(x){return x.id===id;});if(!t){return;}
+      t.done=!t.done;save();
+      if(t.done){burstFrom(el,26,1);toast(["Boom. 💥","Ticked! ✨","Onwards! 🚀","That's the stuff. 🔥"][Math.floor(Math.random()*4)]);}
+      renderTasks();break;
+    case "del-task":
+      state.tasks=state.tasks.filter(function(x){return x.id!==id;});save();renderTasks();break;
+    case "clear-done":
+      state.tasks=state.tasks.filter(function(x){return !x.done;});save();renderTasks();toast("Done pile cleared 🧹");break;
+    case "promote-inbox":
+      t=state.inbox.find(function(x){return x.id===id;});if(!t){return;}
+      state.tasks.push({id:uid(),text:t.text,prio:"md",done:false,at:Date.now()});
+      state.inbox=state.inbox.filter(function(x){return x.id!==id;});save();renderTasks();renderInbox();toast("Promoted to today's missions ✅");break;
+    case "del-inbox":
+      state.inbox=state.inbox.filter(function(x){return x.id!==id;});save();renderInbox();break;
+    case "mile-done":
+      t=state.miles.find(function(x){return x.id===id;});if(!t){return;}
+      t.done=true;save();checkAuto();renderJourney();renderMission();renderGreet();
+      if(t.landing){mega();setTimeout(mega,900);
+        toast("🎓 "+BRAND.doctor.toUpperCase()+" "+(state.profile.name||"YOU").toUpperCase()+" HAS LANDED. Unbelievable scenes!",4200);}
+      else{mega();toast("Milestone ticked — huge! 🎉",3000);}
+      break;
+    case "mile-undo":
+      t=state.miles.find(function(x){return x.id===id;});if(!t){return;}
+      t.done=false;save();checkAuto();renderJourney();renderMission();renderGreet();break;
+    case "mile-edit":
+      t=state.miles.find(function(x){return x.id===id;});if(!t){return;}
+      editingMile=id;
+      document.getElementById("ms-title").textContent="✏️ Edit milestone";
+      document.getElementById("mile-label").value=t.label;
+      document.getElementById("mile-when").value=t.when||"";
+      document.getElementById("mile-study").checked=!!t.study;
+      document.getElementById("mile-study").parentElement.style.display=t.auto?"none":"flex";
+      document.getElementById("mile-delete").style.display="block";
+      openSheet("milesheet");break;
+    case "mile-add":
+      editingMile=null;
+      document.getElementById("ms-title").textContent="＋ New milestone";
+      document.getElementById("mile-label").value="";
+      document.getElementById("mile-when").value="";
+      document.getElementById("mile-study").checked=false;
+      document.getElementById("mile-study").parentElement.style.display="flex";
+      document.getElementById("mile-delete").style.display="none";
+      openSheet("milesheet");break;
+    case "mile-save":
+      var lbl=document.getElementById("mile-label").value.trim();
+      if(!lbl){toast("Give it a name ✍️");return;}
+      var whn=document.getElementById("mile-when").value.trim();
+      var stdy=document.getElementById("mile-study").checked;
+      if(editingMile){
+        t=state.miles.find(function(x){return x.id===editingMile;});
+        if(t){t.label=lbl;t.when=whn;if(!t.auto){t.study=stdy;}}
+      }else{
+        var nm={id:uid(),icon:"📍",label:lbl,when:whn,done:false,study:stdy};
+        var li=state.miles.findIndex(function(x){return x.landing;});
+        if(li>=0){state.miles.splice(li,0,nm);}else{state.miles.push(nm);}
+      }
+      save();checkAuto();renderJourney();renderMission();closeSheets();toast("Milestone saved 🗺️");break;
+    case "mile-delete":
+      if(editingMile){state.miles=state.miles.filter(function(x){return x.id!==editingMile;});
+        save();checkAuto();renderJourney();renderMission();closeSheets();toast("Milestone removed");}
+      break;
+    case "mile-up":case "mile-down":
+      var i1=state.miles.findIndex(function(x){return x.id===id;});
+      var i2=act==="mile-up"?i1-1:i1+1;
+      if(i1<0||i2<0||i2>=state.miles.length){return;}
+      var tmp=state.miles[i1];state.miles[i1]=state.miles[i2];state.miles[i2]=tmp;
+      save();renderJourney();renderMission();break;
+    case "ms-stage":
+      t=state.mss.find(function(x){return x.id===id;});if(!t){return;}
+      t.stage=+el.dataset.stage;save();renderPapers();
+      var sd=stageDefs()[t.stage];
+      if(sd==="Accepted"||sd==="Published"){mega();toast("📄✨ "+sd.toUpperCase()+"! Massive!",3400);}
+      else{toast("Status: "+sd);}
+      break;
+    case "ms-edit":
+      var div=document.getElementById("mst-"+id);if(!div){return;}
+      var cur=state.mss.find(function(x){return x.id===id;});
+      var input=document.createElement("input");input.type="text";input.value=cur.title;
+      input.style.cssText="width:100%;border:2px solid #E9E1F6;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;";
+      div.replaceWith(input);input.focus();
+      var doneEdit=function(){cur.title=input.value.trim()||cur.title;save();renderPapers();};
+      input.addEventListener("blur",doneEdit);
+      input.addEventListener("keydown",function(ev){if(ev.key==="Enter"){input.blur();}});
+      break;
+    case "ms-del":
+      state.mss=state.mss.filter(function(x){return x.id!==id;});save();renderPapers();break;
+    case "add-ms":
+      state.mss.push({id:uid(),title:"Untitled manuscript",stage:0});save();renderPapers();toast("Added — tap ✏️ to name it");break;
+    case "timer-start":
+      if(F.endAt){F.remMs=F.endAt-Date.now();F.endAt=null;}
+      else{F.endAt=Date.now()+(F.remMs!=null?F.remMs:tTotalMs());F.remMs=null;}
+      save();renderTimer();break;
+    case "timer-reset":
+      F.endAt=null;F.remMs=null;F.mode="work";save();renderTimer();break;
+    case "open-capture":
+      document.getElementById("capin").value="";openSheet("capsheet");
+      setTimeout(function(){document.getElementById("capin").focus();},250);break;
+    case "open-capture-idea":
+      document.getElementById("capin").value="";
+      document.querySelectorAll("#capkind .pchip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.kind==="idea"?"true":"false");});
+      document.getElementById("capprio").style.display="none";
+      openSheet("capsheet");
+      setTimeout(function(){document.getElementById("capin").focus();},250);break;
+    case "open-settings":
+      document.querySelectorAll("#themechips .pchip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.themePick===(state.settings.theme||"sunset")?"true":"false");});
+      document.getElementById("set-name").value=state.profile.name;
+      document.getElementById("set-super").value=state.profile.supervisor;
+      document.getElementById("set-start").value=state.settings.start;
+      document.getElementById("set-due").value=state.settings.due;
+      document.getElementById("set-work").value=state.settings.work;
+      document.getElementById("set-brk").value=state.settings.brk;
+      document.getElementById("set-papers").checked=!!state.settings.showPapers;
+      openSheet("setsheet");break;
+    case "close-sheets":closeSheets();break;
+    case "save-capture":
+      var cin=document.getElementById("capin");var ctxt=cin.value.trim();
+      if(!ctxt){toast("Nothing to capture yet ✍️");return;}
+      var kind=pickedKind();
+      if(kind==="task"){state.tasks.push({id:uid(),text:ctxt,prio:pickedPrio(document.getElementById("capprio")),done:false,at:Date.now()});renderTasks();}
+      else{state.inbox.push({id:uid(),kind:kind,text:ctxt});renderInbox();}
+      save();closeSheets();toast("Captured ⚡ nice reflexes");break;
+    case "save-settings":
+      var st=state.settings;
+      state.profile.name=document.getElementById("set-name").value.trim();
+      state.profile.supervisor=document.getElementById("set-super").value.trim();
+      st.start=document.getElementById("set-start").value||st.start;
+      st.due=document.getElementById("set-due").value||st.due;
+      st.work=Math.max(5,Math.min(120,parseInt(document.getElementById("set-work").value,10)||25));
+      st.brk=Math.max(1,Math.min(60,parseInt(document.getElementById("set-brk").value,10)||5));
+      st.showPapers=document.getElementById("set-papers").checked;
+      save();renderAll();closeSheets();toast("Settings saved ⚙️");break;
+    case "export-data":
+      var io=document.getElementById("io");io.value=JSON.stringify(state);io.select();
+      try{navigator.clipboard.writeText(io.value).then(function(){toast("Backup copied — paste it somewhere safe 💾");})
+        .catch(function(){toast("Backup ready below — copy it 💾");});}
+      catch(err){toast("Backup ready below — copy it 💾");}
+      break;
+    case "import-data":
+      try{var inc=JSON.parse(document.getElementById("io").value);
+        if(inc&&inc.v===1&&Array.isArray(inc.tasks)){inc=migrateV1(inc);}
+        if(inc&&inc.v===2&&Array.isArray(inc.tasks)){state=inc;F=state.focus;save();renderAll();closeSheets();toast("Backup restored ✅");}
+        else{toast("That doesn't look like a dashboard backup 🤔");}}
+      catch(err){toast("Couldn't read that backup 🤔");}
+      break;
+    case "save-log":
+      var jin=document.getElementById("jrnlin");var jtxt=jin.value.trim();
+      if(!jtxt){toast("Write one line first ✍️");return;}
+      state.journal.push({id:uid(),d:dayStr(new Date()),ts:Date.now(),text:jtxt});
+      save();jin.value="";jin.blur();renderJournal();renderQuote();burstFrom(el,18,0.9);
+      toast("Logged ✈️ It's in your flight log below.");break;
+    case "del-log":
+      state.journal=state.journal.filter(function(j){return j.id!==el.dataset.id;});
+      save();renderJournal();renderQuote();break;
+    case "toggle-log":
+      showAllLog=!showAllLog;renderJournal();break;
+    case "shuffle-quote":
+      if(state.journal.length<2){toast("Only one line logged so far — quotes rotate once there's more ✍️");}
+      renderQuote();break;
+    case "streak-info":
+      toast("🔥 "+state.streak.count+" day"+(state.streak.count===1?"":"s")+" on deck. Keep showing up!");break;
+  }
+});
+document.getElementById("taskin").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();var b=document.querySelector('[data-act="add-task"]');if(b){b.click();}}
+});
+document.getElementById("jrnlin").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();var b=document.querySelector('[data-act="save-log"]');if(b){b.click();}}
+});
+document.getElementById("ob-revcustom").addEventListener("input",function(){
+  document.querySelectorAll("#obreview .pchip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+});
+
+/* ============ boot ============ */
+function renderAll(){renderGreet();renderMission();renderTasks();renderJournal();renderQuote();renderInbox();renderJourney();renderPapers();renderTimer();renderNav();}
+applyTheme();
+if(state.onboarded){
+  setAppVisible(true);
+  tickStreak();
+  renderAll();
+}else{
+  initOnboard();
+}
+
+/* service worker (only when hosted) */
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
+})();
+</script>
+</body>
+</html>
